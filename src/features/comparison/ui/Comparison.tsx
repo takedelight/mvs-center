@@ -43,15 +43,23 @@ export const Comparison = () => {
   const canCompare = algorithms.length >= 2;
 
   useEffect(() => {
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.set('quantity', String(debouncedQuantity));
-    if (algorithms.length > 0) {
-      nextParams.set('algorithm', algorithms.join(','));
-    } else {
-      nextParams.delete('algorithm');
-    }
-    setSearchParams(nextParams);
-  }, [debouncedQuantity, algorithms]);
+    setSearchParams(
+      (prev) => {
+        const nextParams = new URLSearchParams(prev);
+        nextParams.set('quantity', String(debouncedQuantity));
+        nextParams.delete('algorithm');
+
+        if (algorithms.length > 0) {
+          nextParams.set('alg', algorithms.join(','));
+        } else {
+          nextParams.delete('alg');
+        }
+
+        return nextParams;
+      },
+      { replace: true },
+    );
+  }, [debouncedQuantity, algorithms, setSearchParams]);
 
   const { data: chartData } = useQuery<ComparisonResponse[]>({
     queryKey: ['admin-tickets', debouncedQuantity, algorithms],

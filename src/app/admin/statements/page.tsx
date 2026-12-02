@@ -63,7 +63,21 @@ export const AdminStatementsPage = () => {
         .then((res) => res.data),
   });
 
-  console.log(data);
+  const items = useMemo(() => {
+    const heap = data?.result.state.heap ?? [];
+    const direction = sortOrder === 'asc' ? 1 : -1;
+
+    return [...heap].sort((a, b) => {
+      const left = a[sortBy as keyof AdminStatementItem] as string | number | null | undefined;
+      const right = b[sortBy as keyof AdminStatementItem] as string | number | null | undefined;
+
+      if (left === right) return 0;
+      if (left === null || left === undefined) return -1 * direction;
+      if (right === null || right === undefined) return 1 * direction;
+
+      return (left < right ? -1 : 1) * direction;
+    });
+  }, [data, sortBy, sortOrder]);
 
   const handleSort = (field: string, order: 'asc' | 'desc' | null) => {
     setSearchParams((prevParams) => {
@@ -91,7 +105,7 @@ export const AdminStatementsPage = () => {
   );
 
   const table = useReactTable({
-    data: data?.result.state.heap ?? [],
+    data: items,
     columns: columns,
     pageCount: Math.ceil((data?.total ?? 0) / pageSize) || 1,
     state: {

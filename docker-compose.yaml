@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        VITE_PUBLIC_API_URL: http://localhost:5000
+        VITE_PUBLIC_API_URL: http://localhost:5000/api
     container_name: mvs-front
     restart: always
     ports:

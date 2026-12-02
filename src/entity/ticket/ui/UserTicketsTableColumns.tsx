@@ -68,9 +68,7 @@ export const UserTicketsTableColumns = (): ColumnDef<Ticket>[] => {
 
         return (
           <div className="SUCCESS">
-            {status === 'Виконано' && (
-              <span className="text-green-700 font-semibold">Виконано</span>
-            )}
+            {status === 'SUCCESS' && <span className="text-green-700 font-semibold">Виконано</span>}
             {status === 'REJECT' && <span className="text-red-500 font-semibold">Відхилено</span>}
             {status === 'PENDING' && (
               <span className="text-yellow-600 font-semibold">В обробці</span>
